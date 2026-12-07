@@ -47,10 +47,14 @@ else:
         total = subtotal + vat
         change = payment - total
 
+        total_centavos = round(change * 100)
+        pesos = total_centavos // 100
+        centavos = total_centavos % 100
+
         print(f"Subtotal: {subtotal}")
         print(f"VAT (12%): {vat}")
         print(f"Total: {total}")
-        print(f"Change: {change:.2f}")
+        print(f"Change: {pesos} pesos and {centavos} centavos")
     
     except ZeroDivisionError:
         print("Some calculations cannot be devided to 0.")
